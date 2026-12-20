@@ -1,4 +1,4 @@
 # Nexus NEX repository v1
 # name|version|description|direct-script-url
-nexfetch|1.0.0|Fastfetch-style live system information for Nexus OS|https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/nexus-packages/main/packages/nexfetch/1.0.0/main.nxs
-hello|1.0.0|Simple hello-world example for Nexus OS|https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/nexus-packages/main/packages/hello/1.0.0/main.nxs
+nexfetch|1.0.0|Fastfetch-style live system information for Nexus OS|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/packages/nexfetch/1.0.0/main.nxs
+hello|1.0.0|Simple hello-world example for Nexus OS|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/packages/hello/1.0.0/main.nxs
