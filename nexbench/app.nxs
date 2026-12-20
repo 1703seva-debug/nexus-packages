@@ -1,0 +1,444 @@
+# ============================================================
+# NEXUS WORKBENCH v1.0 (Pure NXS Runtime 2.0)
+# Інтерактивний інженерно-алгоритмічний комбайн
+# ============================================================
+
+SET running = 1
+SET ans = 0
+SET m1 = 0
+SET m2 = 0
+SET m3 = 0
+SET ops_count = 0
+SET seed = 1337
+
+PRINT ================================================
+PRINT        NEXUS WORKBENCH v1.0 (NXS 2.0)
+PRINT   Інженерний REPL | Алгоритми | Бенчмарк
+PRINT ================================================
+
+WHILE $running == 1
+    PRINT
+    PRINT [ ANS: $ans | M1: $m1 | M2: $m2 | M3: $m3 | Ops: $ops_count ]
+    PRINT ------------------------------------------------
+    PRINT  1. Інженерний калькулятор (pow, sqrt, n!, %)
+    PRINT  2. Пам'ять (зберегти ANS у M1/M2/M3 або очистити)
+    PRINT  3. Аналізатор чисел (Прості, Фібоначчі, НСД)
+    PRINT  4. Конвертер DEC -> BIN / HEX
+    PRINT  5. Бенчмарк NXS (Число Pi + стрес-тест)
+    PRINT  6. Генератор псевдовипадкових кодів (LCG)
+    PRINT  7. Інформація про систему та сесію
+    PRINT  0. Вихід
+    PRINT ------------------------------------------------
+    PRINT Вибери модуль (0-7):
+    INPUT choice
+
+    # ========================================================
+    # МОДУЛЬ 1: ІНЖЕНЕРНИЙ КАЛЬКУЛЯТОР
+    # ========================================================
+    IF $choice == 1
+        PRINT --- КАЛЬКУЛЯТОР ---
+        PRINT [1] a + b   [2] a - b   [3] a * b   [4] a / b
+        PRINT [5] a ^ b   [6] sqrt(a) [7] a!      [8] a % від b
+        INPUT op
+
+        IF $op == 1
+            PRINT a:
+            INPUT a
+            PRINT b:
+            INPUT b
+            MATH ans = $a + $b
+            PRINT Результат: $ans
+            MATH ops_count = $ops_count + 1
+        END
+        IF $op == 2
+            PRINT a:
+            INPUT a
+            PRINT b:
+            INPUT b
+            MATH ans = $a - $b
+            PRINT Результат: $ans
+            MATH ops_count = $ops_count + 1
+        END
+        IF $op == 3
+            PRINT a:
+            INPUT a
+            PRINT b:
+            INPUT b
+            MATH ans = $a * $b
+            PRINT Результат: $ans
+            MATH ops_count = $ops_count + 1
+        END
+        IF $op == 4
+            PRINT a:
+            INPUT a
+            PRINT b:
+            INPUT b
+            IF $b == 0
+                PRINT Помилка: ділення на нуль!
+            ELSE
+                MATH ans = $a / $b
+                PRINT Результат: $ans
+                MATH ops_count = $ops_count + 1
+            END
+        END
+        IF $op == 5
+            PRINT Основа (a):
+            INPUT a
+            PRINT Степінь (цілий b >= 0):
+            INPUT b
+            SET res = 1
+            SET i = 0
+            WHILE $i < $b
+                MATH res = $res * $a
+                MATH i = $i + 1
+            END
+            SET ans = $res
+            PRINT $a ^ $b = $ans
+            MATH ops_count = $ops_count + 1
+        END
+        IF $op == 6
+            PRINT Число (a >= 0):
+            INPUT a
+            IF $a < 0
+                PRINT Помилка: від'ємне число!
+            ELSE
+                IF $a == 0
+                    SET ans = 0
+                ELSE
+                    # Метод Ньютона (10 ітерацій)
+                    SET x = $a
+                    SET i = 0
+                    WHILE $i < 10
+                        MATH q = $a / $x
+                        MATH sum = $x + $q
+                        MATH x = $sum / 2
+                        MATH i = $i + 1
+                    END
+                    SET ans = $x
+                END
+                PRINT sqrt($a) = $ans
+                MATH ops_count = $ops_count + 1
+            END
+        END
+        IF $op == 7
+            PRINT Ціле число (n, 0..20):
+            INPUT n
+            IF $n < 0
+                PRINT Помилка: n має бути >= 0
+            ELSE
+                SET res = 1
+                SET i = 1
+                WHILE $i <= $n
+                    MATH res = $res * $i
+                    MATH i = $i + 1
+                END
+                SET ans = $res
+                PRINT $n! = $ans
+                MATH ops_count = $ops_count + 1
+            END
+        END
+        IF $op == 8
+            PRINT Скільки відсотків (a):
+            INPUT a
+            PRINT Від якого числа (b):
+            INPUT b
+            MATH tmp = $b * $a
+            MATH ans = $tmp / 100
+            PRINT $a% від $b = $ans
+            MATH ops_count = $ops_count + 1
+        END
+    END
+
+    # ========================================================
+    # МОДУЛЬ 2: РЕГІСТРИ ПАМ'ЯТІ
+    # ========================================================
+    IF $choice == 2
+        PRINT --- ПАМ'ЯТЬ ---
+        PRINT [1] ANS -> M1   [2] ANS -> M2   [3] ANS -> M3
+        PRINT [4] M1 -> ANS   [5] M2 -> ANS   [6] M3 -> ANS
+        PRINT [7] Очистити всі регістри
+        INPUT mop
+        IF $mop == 1
+            SET m1 = $ans
+            PRINT Збережено в M1: $m1
+        END
+        IF $mop == 2
+            SET m2 = $ans
+            PRINT Збережено в M2: $m2
+        END
+        IF $mop == 3
+            SET m3 = $ans
+            PRINT Збережено в M3: $m3
+        END
+        IF $mop == 4
+            SET ans = $m1
+            PRINT ANS = $ans
+        END
+        IF $mop == 5
+            SET ans = $m2
+            PRINT ANS = $ans
+        END
+        IF $mop == 6
+            SET ans = $m3
+            PRINT ANS = $ans
+        END
+        IF $mop == 7
+            SET ans = 0
+            SET m1 = 0
+            SET m2 = 0
+            SET m3 = 0
+            PRINT Усі регістри скинуто.
+        END
+    END
+
+    # ========================================================
+    # МОДУЛЬ 3: АНАЛІЗАТОР ЧИСЕЛ
+    # ========================================================
+    IF $choice == 3
+        PRINT --- АНАЛІЗАТОР ЧИСЕЛ ---
+        PRINT [1] Перевірити число на простоту
+        PRINT [2] Вивести прості числа до N
+        PRINT [3] Послідовність Фібоначчі (N елементів)
+        PRINT [4] НСД двох чисел (алгоритм Евкліда)
+        INPUT aop
+
+        IF $aop == 1
+            PRINT Введи ціле число >= 2:
+            INPUT n
+            SET is_prime = 1
+            SET d = 2
+            MATH lim = $d * $d
+            WHILE $lim <= $n
+                MATH q = $n / $d
+                # Відсікання дробової частини через перевірку кратності
+                MATH prod = $q * $d
+                IF $prod == $n
+                    SET is_prime = 0
+                    PRINT Дільник знайдено: $d
+                    SET d = $n
+                END
+                MATH d = $d + 1
+                MATH lim = $d * $d
+            END
+            IF $n < 2
+                SET is_prime = 0
+            END
+            IF $is_prime == 1
+                PRINT $n -> ПРОСТЕ число!
+            ELSE
+                PRINT $n -> СКЛАДЕНЕ число.
+            END
+            MATH ops_count = $ops_count + 1
+        END
+
+        IF $aop == 2
+            PRINT Верхня межа N (рекомендовано <= 100):
+            INPUT n
+            SET cur = 2
+            SET count = 0
+            WHILE $cur <= $n
+                SET p = 1
+                SET d = 2
+                MATH d2 = $d * $d
+                WHILE $d2 <= $cur
+                    MATH q = $cur / $d
+                    MATH prod = $q * $d
+                    IF $prod == $cur
+                        SET p = 0
+                        SET d = $cur
+                    END
+                    MATH d = $d + 1
+                    MATH d2 = $d * $d
+                END
+                IF $p == 1
+                    PRINT Просте: $cur
+                    MATH count = $count + 1
+                END
+                MATH cur = $cur + 1
+            END
+            SET ans = $count
+            PRINT Всього знайдено простих чисел: $count
+            MATH ops_count = $ops_count + 1
+        END
+
+        IF $aop == 3
+            PRINT Скільки елементів N (<= 40):
+            INPUT n
+            SET f1 = 0
+            SET f2 = 1
+            SET i = 0
+            WHILE $i < $n
+                PRINT F($i) = $f1
+                MATH next = $f1 + $f2
+                SET f1 = $f2
+                SET f2 = $next
+                MATH i = $i + 1
+            END
+            SET ans = $f1
+            MATH ops_count = $ops_count + 1
+        END
+
+        IF $aop == 4
+            PRINT Перше число (a):
+            INPUT a
+            PRINT Друге число (b):
+            INPUT b
+            WHILE $b != 0
+                MATH r = $a - $b
+                WHILE $r >= 0
+                    SET a = $r
+                    MATH r = $a - $b
+                END
+                SET tmp = $a
+                SET a = $b
+                SET b = $tmp
+            END
+            SET ans = $a
+            PRINT НСД = $ans
+            MATH ops_count = $ops_count + 1
+        END
+    END
+
+    # ========================================================
+    # МОДУЛЬ 4: КОНВЕРТЕР DEC -> BIN / HEX
+    # ========================================================
+    IF $choice == 4
+        PRINT --- КОНВЕРТЕР СИСТЕМ ЧИСЛЕННЯ ---
+        PRINT [1] DEC -> BIN (двійкова, біти від молодшого до старшого)
+        PRINT [2] DEC -> HEX (шістнадцяткова, цифри від молодшої до старшої)
+        INPUT cop
+        PRINT Введи ціле число >= 0:
+        INPUT num
+
+        IF $num == 0
+            PRINT Результат: 0
+        ELSE
+            IF $cop == 1
+                PRINT Біти (читати знизу вгору):
+                SET n = $num
+                WHILE $n > 0
+                    # Цілочисельне ділення на 2 через віднімання
+                    SET q = 0
+                    SET rem = $n
+                    WHILE $rem >= 2
+                        MATH rem = $rem - 2
+                        MATH q = $q + 1
+                    END
+                    PRINT bit: $rem
+                    SET n = $q
+                END
+                MATH ops_count = $ops_count + 1
+            END
+
+            IF $cop == 2
+                PRINT Цифри HEX (читати знизу вгору):
+                SET n = $num
+                WHILE $n > 0
+                    SET q = 0
+                    SET rem = $n
+                    WHILE $rem >= 16
+                        MATH rem = $rem - 16
+                        MATH q = $q + 1
+                    END
+                    IF $rem < 10
+                        PRINT hex: $rem
+                    END
+                    IF $rem == 10
+                        PRINT hex: A
+                    END
+                    IF $rem == 11
+                        PRINT hex: B
+                    END
+                    IF $rem == 12
+                        PRINT hex: C
+                    END
+                    IF $rem == 13
+                        PRINT hex: D
+                    END
+                    IF $rem == 14
+                        PRINT hex: E
+                    END
+                    IF $rem == 15
+                        PRINT hex: F
+                    END
+                    SET n = $q
+                END
+                MATH ops_count = $ops_count + 1
+            END
+        END
+    END
+
+    # ========================================================
+    # МОДУЛЬ 5: БЕНЧМАРК NXS RUNTIME
+    # ========================================================
+    IF $choice == 5
+        PRINT --- БЕНЧМАРК NXS ---
+        PRINT Кількість ітерацій для Pi (рекомендовано 500..3000):
+        INPUT iters
+        SET i = 0
+        SET pi_quarter = 0
+        SET sign = 1
+        SET denom = 1
+
+        WHILE $i < $iters
+            MATH term = $sign / $denom
+            MATH pi_quarter = $pi_quarter + $term
+            MATH sign = 0 - $sign
+            MATH denom = $denom + 2
+            MATH i = $i + 1
+        END
+
+        MATH pi_est = $pi_quarter * 4
+        SET ans = $pi_est
+        PRINT Ітерацій виконано: $iters
+        PRINT Наближене значення Pi = $pi_est
+        MATH ops_count = $ops_count + 1
+    END
+
+    # ========================================================
+    # МОДУЛЬ 6: ГЕНЕРАТОР ПСЕВДОВИПАДКОВИХ КОДІВ (LCG)
+    # ========================================================
+    IF $choice == 6
+        PRINT --- ГЕНЕРАТОР LCG ---
+        PRINT Введи початковий seed (або 0, щоб продовжити):
+        INPUT in_seed
+        IF $in_seed != 0
+            SET seed = $in_seed
+        END
+        PRINT Скільки чисел згенерувати (1..20):
+        INPUT cnt
+        SET i = 0
+        WHILE $i < $cnt
+            # LCG: seed = (seed * 75 + 74) mod 65537
+            MATH seed = $seed * 75
+            MATH seed = $seed + 74
+            WHILE $seed >= 65537
+                MATH seed = $seed - 65537
+            END
+            PRINT Code: $seed
+            MATH i = $i + 1
+        END
+        SET ans = $seed
+        MATH ops_count = $ops_count + 1
+    END
+
+    # ========================================================
+    # МОДУЛЬ 7: ІНФОРМАЦІЯ ПРО СИСТЕМУ
+    # ========================================================
+    IF $choice == 7
+        PRINT --- СИСТЕМА ТА СЕСІЯ ---
+        SYSINFO
+        VERSION
+        PRINT Операцій за сесію: $ops_count
+        PRINT Поточний seed LCG: $seed
+    END
+
+    # ========================================================
+    # ВИХІД
+    # ========================================================
+    IF $choice == 0
+        SET running = 0
+        PRINT Завершення роботи Nexus Workbench.
+    END
+END
+EXIT

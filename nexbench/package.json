@@ -1,0 +1,9 @@
+{
+  "name": "nexbench",
+  "version": "0.1-raw",
+  "description": "Nexus command-line calculator",
+  "runtime": "nxs",
+  "entry": "app.nxs",
+  "dependencies": [],
+  "permissions": ["console"]
+}
