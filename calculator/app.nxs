@@ -1,5 +1,11 @@
-PRINT TEST START
-INPUT value|Type something:
-PRINT You typed:
-PRINT $value
-PRINT TEST END
+PRINT IF TEST START
+
+INPUT command|Type yes or no:
+
+IF $command == yes
+    PRINT Condition is TRUE!
+ELSE
+    PRINT Condition is FALSE!
+END
+
+PRINT IF TEST END
