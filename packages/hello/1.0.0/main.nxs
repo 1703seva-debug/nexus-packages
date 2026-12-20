@@ -1,5 +1,0 @@
-# Hello 1.0.0
-PRINT Hello from the Nexus community repository!
-PRINT Your argument: $*
-VERSION
-EXIT
