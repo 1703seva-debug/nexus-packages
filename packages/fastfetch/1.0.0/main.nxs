@@ -1,22 +1,45 @@
 
-# FASTFETCH - NEXUS OS
+# ================================================
+# FASTFETCH
+# Nexus System Information
 # Version 1.0.0
+# ================================================
 
 PRINT " "
-PRINT "  NEXUS                         SYSTEM"
-PRINT "  ============================= ==================="
 PRINT " "
-PRINT "  ▀▀▀▄  ▄   ▄ ▀▀▀▀▀             OS       Nexus OS"
-PRINT "  ▄   █ ▄▀▀ ▄ ▀▀▀▀▄             VERSION  0.7.0"
-PRINT "  ▀   ▀ ▄   ▄ ▄▄▄▄▀             SHELL    NXS Shell"
-PRINT "                                 PACKAGE  Fastfetch"
+PRINT "       _   _ _______  __  __"
+PRINT "      | \ | |__   __| \ \/ /"
+PRINT "      |  \| |  | |     \  / "
+PRINT "      | . ` |  | |     /  \ "
+PRINT "      | |\  |  | |    / /\ \ "
+PRINT "      |_| \_|  |_|   /_/  \_\ "
 PRINT " "
-PRINT "                                 SYSTEM INFO"
-PRINT "                                 -------------------"
+PRINT "      SYSTEM INFORMATION"
+PRINT "      ================================="
+PRINT " "
+PRINT "      OS          Nexus OS"
+PRINT "      VERSION     0.7.0"
+PRINT "      SHELL       NXS Shell"
+PRINT "      FETCH       Fastfetch 1.0.0"
+PRINT " "
+PRINT "      HARDWARE"
+PRINT "      ================================="
+PRINT " "
 SYSINFO
 PRINT " "
-PRINT "  ─────────────────────────────────────────────────"
-PRINT "  NEXUS PROJECT  /  EXPLORE THE DIGITAL UNIVERSE"
-PRINT "  github.com/1703seva-debug/nexus-packages"
+PRINT "      ================================="
+PRINT "      SYSTEM STATUS"
+PRINT "      ================================="
+PRINT " "
+PRINT "      CPU         See system information"
+PRINT "      GPU         See system information"
+PRINT "      MEMORY      See system information"
+PRINT "      STORAGE     See system information"
+PRINT "      NETWORK     See system information"
+PRINT " "
+PRINT "      ================================="
+PRINT "      NEXUS OS"
+PRINT "      System information utility"
+PRINT "      ================================="
 PRINT " "
 EXIT
