@@ -1,0 +1,22 @@
+
+# FASTFETCH - NEXUS OS
+# Version 1.0.0
+
+PRINT " "
+PRINT "  NEXUS                         SYSTEM"
+PRINT "  ============================= ==================="
+PRINT " "
+PRINT "  ▀▀▀▄  ▄   ▄ ▀▀▀▀▀             OS       Nexus OS"
+PRINT "  ▄   █ ▄▀▀ ▄ ▀▀▀▀▄             VERSION  0.7.0"
+PRINT "  ▀   ▀ ▄   ▄ ▄▄▄▄▀             SHELL    NXS Shell"
+PRINT "                                 PACKAGE  Fastfetch"
+PRINT " "
+PRINT "                                 SYSTEM INFO"
+PRINT "                                 -------------------"
+SYSINFO
+PRINT " "
+PRINT "  ─────────────────────────────────────────────────"
+PRINT "  NEXUS PROJECT  /  EXPLORE THE DIGITAL UNIVERSE"
+PRINT "  github.com/1703seva-debug/nexus-packages"
+PRINT " "
+EXIT
