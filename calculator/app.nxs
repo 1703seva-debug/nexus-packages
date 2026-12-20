@@ -1,11 +1,78 @@
-PRINT WHILE TEST START
 
-SET counter = 1
+PRINT ========================================
+PRINT             NEXUS CALCULATOR
+PRINT ========================================
+PRINT
+PRINT Available operations:
+PRINT add  - Addition
+PRINT sub  - Subtraction
+PRINT mul  - Multiplication
+PRINT div  - Division
+PRINT help - Help
+PRINT exit - Exit calculator
+PRINT
 
-WHILE $counter <= 3
-    PRINT Counter:
-    PRINT $counter
-    MATH counter = $counter + 1
+SET running = 1
+
+WHILE $running == 1
+
+    INPUT command|NEXUS CALC>
+
+    IF $command == exit
+        SET running = 0
+    ELSE
+        IF $command == help
+            PRINT
+            PRINT ===== HELP =====
+            PRINT add - Add two numbers
+            PRINT sub - Subtract two numbers
+            PRINT mul - Multiply two numbers
+            PRINT div - Divide two numbers
+            PRINT exit - Close calculator
+            PRINT
+        ELSE
+            IF $command == add
+                INPUT a|First number:
+                INPUT b|Second number:
+                MATH result = $a + $b
+                PRINT Result:
+                PRINT $result
+            ELSE
+                IF $command == sub
+                    INPUT a|First number:
+                    INPUT b|Second number:
+                    MATH result = $a - $b
+                    PRINT Result:
+                    PRINT $result
+                ELSE
+                    IF $command == mul
+                        INPUT a|First number:
+                        INPUT b|Second number:
+                        MATH result = $a * $b
+                        PRINT Result:
+                        PRINT $result
+                    ELSE
+                        IF $command == div
+                            INPUT a|First number:
+                            INPUT b|Second number:
+                            IF $b == 0
+                                PRINT ERROR: Division by zero!
+                            ELSE
+                                MATH result = $a / $b
+                                PRINT Result:
+                                PRINT $result
+                            END
+                        ELSE
+                            PRINT Unknown command!
+                            PRINT Type help for available commands.
+                        END
+                    END
+                END
+            END
+        END
+    END
+
 END
 
-PRINT WHILE TEST END
+PRINT
+PRINT Calculator closed.
