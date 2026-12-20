@@ -1,4 +1,2 @@
-# Nexus NEX repository v1
-# name|version|description|direct-script-url
-nano|1.0.0|Text editor|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/nano
-calculator|1.0.0|Calculator|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/calculator
+# name|version|description|package-base-url
+sysinfo|1.0.0|Nexus system information|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/sysinfo
