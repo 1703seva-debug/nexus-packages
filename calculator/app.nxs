@@ -1,0 +1,62 @@
+PRINT "================================"
+PRINT "         NEXUS CALCULATOR"
+PRINT "================================"
+PRINT "Commands:"
+PRINT "  add       - Addition"
+PRINT "  sub       - Subtraction"
+PRINT "  mul       - Multiplication"
+PRINT "  div       - Division"
+PRINT "  help      - Help"
+PRINT "  exit      - Exit"
+PRINT "================================"
+
+SET running = 1
+
+WHILE $running == 1
+    PRINT ""
+    INPUT "calculator> " command
+
+    IF $command == "exit"
+        SET running = 0
+    ELSE
+        IF $command == "help"
+            PRINT "Available: add, sub, mul, div, exit"
+        ELSE
+            IF $command == "add"
+                INPUT "First number: " a
+                INPUT "Second number: " b
+                MATH result = $a + $b
+                PRINT "Result: $result"
+            ELSE
+                IF $command == "sub"
+                    INPUT "First number: " a
+                    INPUT "Second number: " b
+                    MATH result = $a - $b
+                    PRINT "Result: $result"
+                ELSE
+                    IF $command == "mul"
+                        INPUT "First number: " a
+                        INPUT "Second number: " b
+                        MATH result = $a * $b
+                        PRINT "Result: $result"
+                    ELSE
+                        IF $command == "div"
+                            INPUT "First number: " a
+                            INPUT "Second number: " b
+                            IF $b == 0
+                                PRINT "Error: division by zero!"
+                            ELSE
+                                MATH result = $a / $b
+                                PRINT "Result: $result"
+                            END
+                        ELSE
+                            PRINT "Unknown command. Type help."
+                        END
+                    END
+                END
+            END
+        END
+    END
+END
+
+PRINT "Calculator closed."

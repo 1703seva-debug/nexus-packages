@@ -1,0 +1,9 @@
+{
+  "name": "calculator",
+  "version": "1.0.0",
+  "description": "Nexus command-line calculator",
+  "runtime": "nxs",
+  "entry": "app.nxs",
+  "dependencies": [],
+  "permissions": ["console"]
+}
