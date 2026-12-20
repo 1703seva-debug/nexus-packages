@@ -3,3 +3,5 @@
 nexfetch|1.0.0|Fastfetch-style live system information for Nexus OS|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/packages/nexfetch/1.0.0/main.nxs
 hello|1.0.0|Simple hello-world example for Nexus OS|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/packages/hello/1.0.0/main.nxs
 fastfetch|1.0.0|Fastfetch-style system information for Nexus OS|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/packages/fastfetch/1.0.0/main.nxs
+nano|1.0.0|Text editor|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/nano
+calculator|1.0.0|Calculator|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/calculator
