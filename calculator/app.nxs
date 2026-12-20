@@ -1,56 +1,57 @@
-PRINT "================================"
-PRINT "         NEXUS CALCULATOR"
-PRINT "================================"
-PRINT "Commands:"
-PRINT "  add       - Addition"
-PRINT "  sub       - Subtraction"
-PRINT "  mul       - Multiplication"
-PRINT "  div       - Division"
-PRINT "  help      - Help"
-PRINT "  exit      - Exit"
-PRINT "================================"
+
+PRINT =================================
+PRINT          NEXUS CALCULATOR
+PRINT =================================
+PRINT Operations: add, sub, mul, div
+PRINT Type help for commands.
+PRINT Type exit to close.
+PRINT =================================
 
 SET running = 1
 
 WHILE $running == 1
-    PRINT ""
-    INPUT "calculator> " command
+    INPUT command|calculator>
 
-    IF $command == "exit"
+    IF $command == exit
         SET running = 0
     ELSE
-        IF $command == "help"
-            PRINT "Available: add, sub, mul, div, exit"
+        IF $command == help
+            PRINT Available commands:
+            PRINT add - Addition
+            PRINT sub - Subtraction
+            PRINT mul - Multiplication
+            PRINT div - Division
+            PRINT exit - Close calculator
         ELSE
-            IF $command == "add"
-                INPUT "First number: " a
-                INPUT "Second number: " b
+            IF $command == add
+                INPUT a|First number:
+                INPUT b|Second number:
                 MATH result = $a + $b
-                PRINT "Result: $result"
+                PRINT Result: $result
             ELSE
-                IF $command == "sub"
-                    INPUT "First number: " a
-                    INPUT "Second number: " b
+                IF $command == sub
+                    INPUT a|First number:
+                    INPUT b|Second number:
                     MATH result = $a - $b
-                    PRINT "Result: $result"
+                    PRINT Result: $result
                 ELSE
-                    IF $command == "mul"
-                        INPUT "First number: " a
-                        INPUT "Second number: " b
+                    IF $command == mul
+                        INPUT a|First number:
+                        INPUT b|Second number:
                         MATH result = $a * $b
-                        PRINT "Result: $result"
+                        PRINT Result: $result
                     ELSE
-                        IF $command == "div"
-                            INPUT "First number: " a
-                            INPUT "Second number: " b
+                        IF $command == div
+                            INPUT a|First number:
+                            INPUT b|Second number:
                             IF $b == 0
-                                PRINT "Error: division by zero!"
+                                PRINT Error: division by zero!
                             ELSE
                                 MATH result = $a / $b
-                                PRINT "Result: $result"
+                                PRINT Result: $result
                             END
                         ELSE
-                            PRINT "Unknown command. Type help."
+                            PRINT Unknown command. Type help.
                         END
                     END
                 END
@@ -59,4 +60,4 @@ WHILE $running == 1
     END
 END
 
-PRINT "Calculator closed."
+PRINT Calculator closed.
