@@ -1,6 +1,6 @@
 {
   "name": "nexbench",
-  "version": "0.1-raw",
+  "version": "0.1",
   "description": "Nexus bench.",
   "runtime": "nxs",
   "entry": "app.nxs",
