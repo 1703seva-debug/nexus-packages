@@ -1,11 +1,11 @@
-PRINT IF TEST START
+PRINT WHILE TEST START
 
-INPUT command|Type yes or no:
+SET counter = 1
 
-IF $command == yes
-    PRINT Condition is TRUE!
-ELSE
-    PRINT Condition is FALSE!
+WHILE $counter <= 3
+    PRINT Counter:
+    PRINT $counter
+    MATH counter = $counter + 1
 END
 
-PRINT IF TEST END
+PRINT WHILE TEST END
