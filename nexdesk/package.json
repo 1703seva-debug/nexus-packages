@@ -1,0 +1,9 @@
+{
+  "name": "nexdesk",
+  "version": "0.1.0",
+  "description": "Nexus desk",
+  "runtime": "nxs",
+  "entry": "app.nxs",
+  "dependencies": [],
+  "permissions": ["console"]
+}

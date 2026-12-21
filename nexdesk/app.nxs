@@ -1,0 +1,234 @@
+
+# ============================================
+# NEXDESK 1.0
+# Nexus OS Control Center
+# Written in NXS 6.0
+# ============================================
+
+SET running true
+SET choice ""
+SET noteName ""
+SET noteText ""
+SET first ""
+SET second ""
+SET result 0
+
+MKDIR /NexDesk
+MKDIR /NexDesk/Notes
+MKDIR /NexDesk/Projects
+MKDIR /NexDesk/Logs
+
+WRITE /NexDesk/README.txt "NexDesk - Nexus OS Control Center"
+
+COLOR CYAN
+PRINT ""
+PRINT "=========================================="
+PRINT "              N E X D E S K"
+PRINT "          NEXUS OS CONTROL CENTER"
+PRINT "=========================================="
+RESETCOLOR
+
+PRINT "Welcome to NexDesk!"
+PRINT "Initializing workspace..."
+PRINT ""
+
+WHILE $running == true
+
+    COLOR CYAN
+    PRINT ""
+    PRINT "=========================================="
+    PRINT "                 NEXDESK"
+    PRINT "=========================================="
+    RESETCOLOR
+
+    PRINT "[1] System Monitor"
+    PRINT "[2] File Explorer"
+    PRINT "[3] Create Note"
+    PRINT "[4] Read Note"
+    PRINT "[5] Calculator"
+    PRINT "[6] Workspace Setup"
+    PRINT "[7] About NexDesk"
+    PRINT "[0] Exit"
+
+    PRINT ""
+    INPUT choice "NexDesk > "
+
+    # ----------------------------------------
+    # SYSTEM MONITOR
+    # ----------------------------------------
+
+    IF $choice == "1"
+        COLOR GREEN
+        PRINT ""
+        PRINT "========== SYSTEM MONITOR ================"
+        RESETCOLOR
+
+        VERSION
+        SYSINFO
+
+        PRINT ""
+        PRINT "System information displayed."
+    END
+
+    # ----------------------------------------
+    # FILE EXPLORER
+    # ----------------------------------------
+
+    IF $choice == "2"
+        COLOR GREEN
+        PRINT ""
+        PRINT "========== FILE EXPLORER ================="
+        RESETCOLOR
+
+        PRINT "Home directory:"
+        LS /mnt/home
+
+        PRINT ""
+        PRINT "NexDesk directory:"
+        LS /mnt/home/NexDesk
+    END
+
+    # ----------------------------------------
+    # CREATE NOTE
+    # ----------------------------------------
+
+    IF $choice == "3"
+        COLOR GREEN
+        PRINT ""
+        PRINT "========== NOTES MANAGER ================="
+        RESETCOLOR
+
+        INPUT noteName "Note filename (without spaces): "
+
+        IF $noteName != ""
+            INPUT noteText "Enter note content: "
+
+            WRITE /NexDesk/Notes/$noteName.txt "$noteText"
+
+            PRINT ""
+            PRINT "Note saved successfully!"
+        ELSE
+            PRINT "Invalid filename."
+        END
+    END
+
+    # ----------------------------------------
+    # READ NOTE
+    # ----------------------------------------
+
+    IF $choice == "4"
+        COLOR GREEN
+        PRINT ""
+        PRINT "========== READ NOTE ====================="
+        RESETCOLOR
+
+        INPUT noteName "Enter note filename: "
+
+        IF $noteName != ""
+            PRINT ""
+            PRINT "Note content:"
+            CAT /NexDesk/Notes/$noteName.txt
+        ELSE
+            PRINT "Invalid filename."
+        END
+    END
+
+    # ----------------------------------------
+    # CALCULATOR
+    # ----------------------------------------
+
+    IF $choice == "5"
+        COLOR GREEN
+        PRINT ""
+        PRINT "========== NEX CALCULATOR ================"
+        RESETCOLOR
+
+        INPUT first "First number: "
+        INPUT second "Second number: "
+
+        MATH result $first + $second
+
+        PRINT ""
+        PRINT "Addition:"
+        PRINT $result
+
+        MATH result $first - $second
+
+        PRINT "Subtraction:"
+        PRINT $result
+
+        MATH result $first * $second
+
+        PRINT "Multiplication:"
+        PRINT $result
+
+        MATH result $first / $second
+
+        PRINT "Division:"
+        PRINT $result
+
+        MATH result $first ^ $second
+
+        PRINT "Power:"
+        PRINT $result
+    END
+
+    # ----------------------------------------
+    # WORKSPACE SETUP
+    # ----------------------------------------
+
+    IF $choice == "6"
+        COLOR GREEN
+        PRINT ""
+        PRINT "========== WORKSPACE SETUP ==============="
+        RESETCOLOR
+
+        MKDIR /NexDesk/Projects
+        MKDIR /NexDesk/Projects/Applications
+        MKDIR /NexDesk/Projects/Libraries
+        MKDIR /NexDesk/Projects/Experiments
+        MKDIR /NexDesk/Projects/Backups
+
+        PRINT ""
+        PRINT "Workspace structure created!"
+        PRINT ""
+        LS /NexDesk/Projects
+    END
+
+    # ----------------------------------------
+    # ABOUT
+    # ----------------------------------------
+
+    IF $choice == "7"
+        PRINT ""
+        PRINT "=========================================="
+        PRINT "                 NEXDESK"
+        PRINT "=========================================="
+        PRINT "Version: 1.0"
+        PRINT "Platform: Nexus OS"
+        PRINT "Language: NXS 6.0"
+        PRINT "Purpose: System Control Center"
+        PRINT ""
+        PRINT "Created for the Nexus operating system."
+    END
+
+    # ----------------------------------------
+    # EXIT
+    # ----------------------------------------
+
+    IF $choice == "0"
+        SET running false
+        PRINT ""
+        PRINT "Closing NexDesk..."
+    END
+
+    IF $choice != "0" AND $choice != "1" AND $choice != "2" AND $choice != "3" AND $choice != "4" AND $choice != "5" AND $choice != "6" AND $choice != "7"
+        COLOR RED
+        PRINT "Unknown option!"
+        RESETCOLOR
+    END
+
+END
+
+PRINT ""
+PRINT "Thank you for using NexDesk!"
