@@ -1,4 +1,2 @@
 # name|version|description|package-base-url
-sysinfo|1.0.0|Nexus system information|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/sysinfo
-calculator|1.0.1|Nexus command-line calculator|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/calculator
-nexbench|0.1|Nexus bench|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/nexbench
+nexdesk|0.1.0|Nexus desk|https://raw.githubusercontent.com/1703seva-debug/nexus-packages/main/nexdesk
